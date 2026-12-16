@@ -5,14 +5,66 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="99a7d50f-a196-4053-a487-624953049978" name="Changes" comment="">
-      <change beforePath="$PROJECT_DIR$/.env" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/.gitignore" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/copilot.data.migration.agent.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/copilot.data.migration.ask.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/copilot.data.migration.ask2agent.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/copilot.data.migration.edit.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/encodings.xml" beforeDir="false" />
-      <change beforePath="$PROJECT_DIR$/.idea/indexLayout.xml" beforeDir="false" />
+      <change afterPath="$PROJECT_DIR$/baitap/src/main/java/com/example/baitap/common/ApiResponse.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/baitap/src/main/java/com/example/baitap/common/ErrorResponse.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/baitap/src/main/java/com/example/baitap/common/PageResponse.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/baitap/src/main/java/com/example/baitap/controller/AccountController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/baitap/src/main/java/com/example/baitap/controller/CustomerController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/baitap/src/main/java/com/example/baitap/controller/StatisticController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/baitap/src/main/java/com/example/baitap/controller/TransactionController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/baitap/src/main/java/com/example/baitap/dto/request/AccountCreateRequest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/baitap/src/main/java/com/example/baitap/dto/request/AccountStatusRequest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/baitap/src/main/java/com/example/baitap/dto/request/CustomerCreateRequest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/baitap/src/main/java/com/example/baitap/dto/request/CustomerSearchRequest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/baitap/src/main/java/com/example/baitap/dto/request/CustomerUpdateRequest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/baitap/src/main/java/com/example/baitap/dto/request/DepositRequest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/baitap/src/main/java/com/example/baitap/dto/request/TransactionSearchRequest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/baitap/src/main/java/com/example/baitap/dto/request/TransferRequest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/baitap/src/main/java/com/example/baitap/dto/request/WithdrawRequest.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/baitap/src/main/java/com/example/baitap/dto/response/AccountResponse.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/baitap/src/main/java/com/example/baitap/dto/response/BalanceHistoryResponse.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/baitap/src/main/java/com/example/baitap/dto/response/BalanceResponse.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/baitap/src/main/java/com/example/baitap/dto/response/CustomerResponse.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/baitap/src/main/java/com/example/baitap/dto/response/TransactionResponse.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/baitap/src/main/java/com/example/baitap/dto/response/statistic/CustomerBalanceResponse.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/baitap/src/main/java/com/example/baitap/dto/response/statistic/OverviewStatisticResponse.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/baitap/src/main/java/com/example/baitap/dto/response/statistic/TransactionStatisticResponse.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/baitap/src/main/java/com/example/baitap/entity/Account.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/baitap/src/main/java/com/example/baitap/entity/BalanceHistory.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/baitap/src/main/java/com/example/baitap/entity/BaseEntity.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/baitap/src/main/java/com/example/baitap/entity/Customer.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/baitap/src/main/java/com/example/baitap/entity/Transaction.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/baitap/src/main/java/com/example/baitap/entity/enums/AccountStatus.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/baitap/src/main/java/com/example/baitap/entity/enums/AccountType.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/baitap/src/main/java/com/example/baitap/entity/enums/CustomerStatus.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/baitap/src/main/java/com/example/baitap/entity/enums/TransactionStatus.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/baitap/src/main/java/com/example/baitap/entity/enums/TransactionType.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/baitap/src/main/java/com/example/baitap/exception/BusinessException.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/baitap/src/main/java/com/example/baitap/exception/ErrorCode.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/baitap/src/main/java/com/example/baitap/exception/GlobalExceptionHandler.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/baitap/src/main/java/com/example/baitap/exception/ResourceNotFoundException.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/baitap/src/main/java/com/example/baitap/mapper/AccountMapper.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/baitap/src/main/java/com/example/baitap/mapper/CustomerMapper.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/baitap/src/main/java/com/example/baitap/mapper/TransactionMapper.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/baitap/src/main/java/com/example/baitap/repository/AccountRepository.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/baitap/src/main/java/com/example/baitap/repository/BalanceHistoryRepository.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/baitap/src/main/java/com/example/baitap/repository/CustomerRepository.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/baitap/src/main/java/com/example/baitap/repository/TransactionRepository.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/baitap/src/main/java/com/example/baitap/repository/specification/CustomerSpecification.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/baitap/src/main/java/com/example/baitap/repository/specification/TransactionSpecification.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/baitap/src/main/java/com/example/baitap/service/AccountService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/baitap/src/main/java/com/example/baitap/service/CustomerService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/baitap/src/main/java/com/example/baitap/service/StatisticService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/baitap/src/main/java/com/example/baitap/service/TransactionService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/baitap/src/main/java/com/example/baitap/service/impl/AccountServiceImpl.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/baitap/src/main/java/com/example/baitap/service/impl/CustomerServiceImpl.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/baitap/src/main/java/com/example/baitap/service/impl/StatisticServiceImpl.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/baitap/src/main/java/com/example/baitap/service/impl/TransactionServiceImpl.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/baitap/src/main/java/com/example/baitap/util/CodeGenerator.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/compiler.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/compiler.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/baitap/src/main/resources/application.yaml" beforeDir="false" afterPath="$PROJECT_DIR$/baitap/src/main/resources/application.yaml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/baitap/src/main/resources/db/schema.sql" beforeDir="false" afterPath="$PROJECT_DIR$/baitap/src/main/resources/db/schema.sql" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -22,7 +74,10 @@
   <component name="FileTemplateManagerImpl">
     <option name="RECENT_TEMPLATES">
       <list>
+        <option value="Interface" />
+        <option value="Enum" />
         <option value="Class" />
+        <option value="Record" />
       </list>
     </option>
   </component>
@@ -41,6 +96,9 @@
     &quot;accountId&quot;: &quot;69f3131e-4bdc-411f-82f1-fc92f51cb57f&quot;
   }
 }</component>
+  <component name="ProblemsViewState">
+    <option name="selectedTabId" value="CurrentFile" />
+  </component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 5
 }</component>
@@ -49,36 +107,41 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Application.BaitapApplication.executor": "Run",
-    "ModuleVcsDetector.initialDetectionPerformed": "true",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "RunOnceActivity.typescript.service.memoryLimit.init": "true",
-    "com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1": "true",
-    "dart.analysis.tool.window.visible": "false",
-    "git-widget-placeholder": "main",
-    "junie.onboarding.icon.badge.shown": "true",
-    "kotlin-language-version-configured": "true",
-    "last_opened_file_path": "/Users/chuong/Desktop/java",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "settings.editor.selected.configurable": "preferences.pluginManager",
-    "show.migrate.to.gradle.popup": "false",
-    "to.speed.mode.migration.done": "true",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Application.BaitapApplication.executor&quot;: &quot;Run&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.typescript.service.memoryLimit.init&quot;: &quot;true&quot;,
+    &quot;com.intellij.ml.llm.matterhorn.ej.ui.settings.DefaultModelSelectionForGA.v1&quot;: &quot;true&quot;,
+    &quot;dart.analysis.tool.window.visible&quot;: &quot;false&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;junie.onboarding.icon.badge.shown&quot;: &quot;true&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;last_opened_file_path&quot;: &quot;/Users/chuong/Desktop/java&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;,
+    &quot;show.migrate.to.gradle.popup&quot;: &quot;false&quot;,
+    &quot;to.speed.mode.migration.done&quot;: &quot;true&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   },
-  "keyToStringList": {
-    "DatabaseDriversLRU": [
-      "mysql"
+  &quot;keyToStringList&quot;: {
+    &quot;DatabaseDriversLRU&quot;: [
+      &quot;mysql&quot;
     ]
   }
-}]]></component>
+}</component>
+  <component name="RecentsManager">
+    <key name="CreateClassDialog.RecentsKey">
+      <recent name="com.example.baitap.dto.request" />
+    </key>
+  </component>
   <component name="RunManager" selected="Application.BaitapApplication">
     <configuration name="BaitapApplication" type="Application" factoryName="Application" temporary="true" nameIsGenerated="true">
       <option name="MAIN_CLASS_NAME" value="com.example.baitap.BaitapApplication" />
@@ -103,7 +166,9 @@
       <method v="2" />
     </configuration>
     <configuration default="true" type="docker-deploy" factoryName="docker-compose.yml" temporary="true">
-      <deployment type="docker-compose.yml" />
+      <deployment type="docker-compose.yml">
+        <settings />
+      </deployment>
       <method v="2" />
     </configuration>
     <configuration name="baitap: Compose Deployment" type="docker-deploy" factoryName="docker-compose.yml" temporary="true" server-name="Docker">
