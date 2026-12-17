@@ -4,4 +4,6 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface CustomerRepository extends JpaRepository<Customer, Long> {
     boolean existsByNationalId(String nationalId); // giống LinQ học ở C#
+
+    boolean existsByCustomerCode(String customerCode);
 }
