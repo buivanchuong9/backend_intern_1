@@ -10,3 +10,8 @@ spring:
     hibernate:
       ddl-auto: none
     show-sql: true
+
+  sql:
+    init:
+        mode: never
+        scheme-locations: classpath:db/schema.sql

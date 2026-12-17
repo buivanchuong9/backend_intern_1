@@ -1,4 +1,57 @@
 package com.example.baitap.service.impl;
+import org.springframework.transaction.annotation.Transactional;
+import com.example.baitap.dto.request.CustomerCreateRequest;
+import com.example.baitap.dto.response.CustomerResponse;
+import com.example.baitap.entity.Customer;
+import com.example.baitap.exception.BusinessException;
+import com.example.baitap.exception.ErrorCode;
+import com.example.baitap.mapper.CustomerMapper;
+import com.example.baitap.repository.CustomerRepository;
+import com.example.baitap.service.CustomerService;
+import com.example.baitap.util.CodeGenerator;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.stereotype.Service;
 
-public interface CustomerServiceImpl {
+@Slf4j
+@Service
+@RequiredArgsConstructor
+public class CustomerServiceImpl implements CustomerService {
+    private final CustomerRepository customerRepository;
+    private final CustomerMapper customerMapper;
+
+    @Override
+    @Transactional
+    public CustomerResponse create(CustomerCreateRequest request) {
+        /** kiểm tra nghiệp vụ **/
+        if (customerRepository.existsByNationalId(request.nationalId())) {
+            throw new BusinessException(ErrorCode.NATIONAL_ID_EXISTS);
+        }
+
+        /** đổi rq thành enity để tư gán mã  **/
+        Customer customer = customerMapper.toEntity(request);
+        customer.setCustomerCode(CodeGenerator.customerCode());
+
+        /** đổi rq thành enity để lưu vào DB **/
+        Customer saved = customerRepository.save(customer);
+        log.info("Tạo kahcs hàng mới {}", saved.getCustomerCode());
+
+        return customerMapper.toResponse(saved);
+    }
+
+    private String generateCustomerCode() {
+        String code;
+        do {
+            code = CodeGenerator.customerCode();
+        } while (customerRepository.existsByCustomerCode(code));
+        return code;
+    }
+
+    @Override
+    @Transactional(readOnly = true) /** chỉ đọc**/
+    public CustomerResponse getById(Long id) {
+        Customer customer = customerRepository.findById(id).orElseThrow(() -> new BusinessException(ErrorCode.CUSTOMER_NOT_FOUND));
+        return customerMapper.toResponse(customer);
+    }
+
 }

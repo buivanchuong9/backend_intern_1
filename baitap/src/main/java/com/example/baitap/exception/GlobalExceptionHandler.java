@@ -10,18 +10,18 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 @Slf4j
-@RestControllerAdvice
+@RestControllerAdvice  /** xử lý ngoại lệ cho API sẽ gom hết lỗi của @RestController ném về đây **/
 public class GlobalExceptionHandler {
     @ExceptionHandler(HttpMessageNotReadableException.class)
-    public ResponseEntity<ErrorResponse> handleUnreadable(HttpMessageNotReadableException ex) {
+    public ResponseEntity<ErrorResponse> handleUnreadable(HttpMessageNotReadableException ex) { /**  bắt lỗi định dạng JSON**/
         return build(ErrorCode.INVALID_REQUEST, null);
     }
-    private ResponseEntity<ErrorResponse> build(ErrorCode errorCode, Map<String, String> errors) {
+    private ResponseEntity<ErrorResponse> build(ErrorCode errorCode, Map<String, String> errors) { /** đóng gói JSON trả về **/
         return ResponseEntity.status(errorCode.getStatus())
                 .body(ErrorResponse.of(errorCode, errors));
     }
     @ExceptionHandler(MethodArgumentNotValidException.class)
-    public ResponseEntity<ErrorResponse> handleValidationException(MethodArgumentNotValidException ex) {
+    public ResponseEntity<ErrorResponse> handleValidationException(MethodArgumentNotValidException ex) { /** bắt lỗi validate dữ liệu gửi lên **/
         Map<String, String> errors = new LinkedHashMap<>();
         ex.getBindingResult().getFieldErrors()
                 .forEach(e -> errors.put(e.getField(), e.getDefaultMessage()));
@@ -29,9 +29,17 @@ public class GlobalExceptionHandler {
     }
 
     @ExceptionHandler(Exception.class)
-    public ResponseEntity<ErrorResponse> handleUnknown(Exception ex) {
-        log.error("Unhandled exception", ex);
+    public ResponseEntity<ErrorResponse> handleUnknown(Exception ex) { /** bắt tất cả các lỗi khác **/
+        log.error("Ngoại lệ chưa được xử lý", ex);
         return build(ErrorCode.INTERNAL_ERROR, null);
     }
+
+    @ExceptionHandler(BusinessException.class)
+    public ResponseEntity<ErrorResponse> handleBusinessException(BusinessException ex) { /** bắt lỗi nghiệp vụ **/
+        log.warn("Lỗi nghiệp vụ: {}", ex.getMessage());
+        return build(ex.getErrorCode(), null);
+    }
+
+
 
 }

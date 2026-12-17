@@ -1,4 +1,29 @@
 package com.example.baitap.controller;
 
+import com.example.baitap.common.ApiResponse;
+import com.example.baitap.dto.request.CustomerCreateRequest;
+import com.example.baitap.dto.response.CustomerResponse;
+import com.example.baitap.service.CustomerService;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+@RestController
+@RequestMapping("/api/customers")
+@RequiredArgsConstructor
 public class CustomerController {
+    private final CustomerService customerService;
+
+    @PostMapping
+    public ResponseEntity<ApiResponse<CustomerResponse>> create(@Valid @RequestBody CustomerCreateRequest request) {
+        CustomerResponse response = customerService.create(request);
+        return ResponseEntity.status(HttpStatus.CREATED).body(ApiResponse.ok(response));
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<ApiResponse<CustomerResponse>> getById(@PathVariable Long id) {
+        return ResponseEntity.ok(ApiResponse.ok(customerService.getById(id)));
+    }
 }
