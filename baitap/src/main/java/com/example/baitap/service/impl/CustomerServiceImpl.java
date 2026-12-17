@@ -1,4 +1,5 @@
 package com.example.baitap.service.impl;
+import com.example.baitap.dto.request.CustomerUpdateRequest;
 import org.springframework.transaction.annotation.Transactional;
 import com.example.baitap.dto.request.CustomerCreateRequest;
 import com.example.baitap.dto.response.CustomerResponse;
@@ -53,5 +54,17 @@ public class CustomerServiceImpl implements CustomerService {
         Customer customer = customerRepository.findById(id).orElseThrow(() -> new BusinessException(ErrorCode.CUSTOMER_NOT_FOUND));
         return customerMapper.toResponse(customer);
     }
+
+    @Override
+    @Transactional
+    public CustomerResponse update(Long id, CustomerUpdateRequest request) {
+        Customer customer = customerRepository.findById(id).orElseThrow(() -> new BusinessException(ErrorCode.CUSTOMER_NOT_FOUND));
+        customerMapper.updateEntity(customer, request);
+        Customer saved = customerRepository.saveAndFlush(customer);
+        log.info("Cập nhập khách hàng {}", saved.getCustomerCode());
+        return customerMapper.toResponse(saved);
+
+    }
+
 
 }

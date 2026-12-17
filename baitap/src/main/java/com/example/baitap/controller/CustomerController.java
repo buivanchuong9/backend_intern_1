@@ -2,6 +2,7 @@ package com.example.baitap.controller;
 
 import com.example.baitap.common.ApiResponse;
 import com.example.baitap.dto.request.CustomerCreateRequest;
+import com.example.baitap.dto.request.CustomerUpdateRequest;
 import com.example.baitap.dto.response.CustomerResponse;
 import com.example.baitap.service.CustomerService;
 import jakarta.validation.Valid;
@@ -25,5 +26,10 @@ public class CustomerController {
     @GetMapping("/{id}")
     public ResponseEntity<ApiResponse<CustomerResponse>> getById(@PathVariable Long id) {
         return ResponseEntity.ok(ApiResponse.ok(customerService.getById(id)));
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<ApiResponse<CustomerResponse>> update(@PathVariable Long id, @Valid @RequestBody CustomerUpdateRequest request) {
+        return ResponseEntity.ok(ApiResponse.ok(customerService.update(id, request)));
     }
 }

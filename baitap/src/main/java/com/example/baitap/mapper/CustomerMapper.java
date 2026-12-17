@@ -1,6 +1,7 @@
 package com.example.baitap.mapper;
 
 import com.example.baitap.dto.request.CustomerCreateRequest;
+import com.example.baitap.dto.request.CustomerUpdateRequest;
 import com.example.baitap.dto.response.CustomerResponse;
 import com.example.baitap.entity.Customer;
 import org.springframework.stereotype.Component;
@@ -31,5 +32,12 @@ public class CustomerMapper {
                 customer.getCreatedAt(),
                 customer.getUpdatedAt()
         );
+    }
+    public void updateEntity(Customer customer, CustomerUpdateRequest request) {
+        customer.setFullName(request.fullName());
+        customer.setEmail(request.email());
+        customer.setPhone(request.phone());
+        customer.setDateOfBirth(request.dateOfBirth());
+        customer.setAddress(request.address());
     }
 }
