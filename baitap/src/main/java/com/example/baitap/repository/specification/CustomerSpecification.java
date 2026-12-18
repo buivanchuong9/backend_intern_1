@@ -11,7 +11,7 @@ import jakarta.persistence.criteria.Predicate;
 public final class CustomerSpecification {
     private CustomerSpecification() {
     }
-    public static Specification<Customer> seach(CustomerSearchRequest request) {
+    public static Specification<Customer> search(CustomerSearchRequest request) {
         return (root, query,cb) -> {
             List<Predicate> predicates = new ArrayList<>();
             if (StringUtils.hasText(request.customerCode())) {

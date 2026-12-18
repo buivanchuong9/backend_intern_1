@@ -1,5 +1,7 @@
 package com.example.baitap.service.impl;
 import com.example.baitap.dto.request.CustomerUpdateRequest;
+import com.example.baitap.repository.specification.CustomerSpecification;
+import org.springframework.data.domain.Page;
 import org.springframework.transaction.annotation.Transactional;
 import com.example.baitap.dto.request.CustomerCreateRequest;
 import com.example.baitap.dto.response.CustomerResponse;
@@ -13,6 +15,10 @@ import com.example.baitap.util.CodeGenerator;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Service;
+import org.springframework.data.domain.Pageable;
+import com.example.baitap.common.PageResponse;
+import com.example.baitap.dto.request.CustomerSearchRequest;
+
 
 @Slf4j
 @Service
@@ -31,7 +37,7 @@ public class CustomerServiceImpl implements CustomerService {
 
         /** đổi rq thành enity để tư gán mã  **/
         Customer customer = customerMapper.toEntity(request);
-        customer.setCustomerCode(CodeGenerator.customerCode());
+        customer.setCustomerCode(generateCustomerCode());
 
         /** đổi rq thành enity để lưu vào DB **/
         Customer saved = customerRepository.save(customer);
@@ -66,5 +72,11 @@ public class CustomerServiceImpl implements CustomerService {
 
     }
 
+    @Override
+    @Transactional(readOnly = true)
+    public PageResponse<CustomerResponse> search(CustomerSearchRequest request, Pageable pageable) {
+        Page<CustomerResponse> page = customerRepository.findAll(CustomerSpecification.search(request), pageable).map(customerMapper::toResponse);
+        return PageResponse.of(page);
+    }
 
 }

@@ -6,6 +6,8 @@ import com.example.baitap.common.ErrorResponse;
 import org.springframework.web.bind.MethodArgumentNotValidException;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.RestControllerAdvice;
+import org.springframework.web.method.annotation.MethodArgumentTypeMismatchException;
+
 import java.util.LinkedHashMap;
 import java.util.Map;
 
@@ -40,6 +42,10 @@ public class GlobalExceptionHandler {
         return build(ex.getErrorCode(), null);
     }
 
+    @ExceptionHandler(MethodArgumentTypeMismatchException.class)
+    public ResponseEntity<ErrorResponse> handleTyppeMismatch(MethodArgumentTypeMismatchException ex) { /** bắt lỗi sai kiểu dữ liệu gửi lên **/
+        return build(ErrorCode.INVALID_REQUEST, Map.of(ex.getName(), "Giá trị không hợp lệ"));
 
+    }
 
 }

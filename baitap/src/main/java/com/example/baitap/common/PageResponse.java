@@ -9,7 +9,7 @@ public record PageResponse<T>(
         long totalElements,
         int totalPages
 ) {
-    public static <T> PageResponse<T> from(Page<T> page) {
+    public static <T> PageResponse<T> of(Page<T> page) {
         return new PageResponse<>(
                 page.getContent(),
                 page.getNumber(),
