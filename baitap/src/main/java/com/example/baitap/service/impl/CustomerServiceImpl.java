@@ -9,6 +9,7 @@ import com.example.baitap.entity.Customer;
 import com.example.baitap.exception.BusinessException;
 import com.example.baitap.exception.ErrorCode;
 import com.example.baitap.mapper.CustomerMapper;
+import com.example.baitap.repository.AccountRepository;
 import com.example.baitap.repository.CustomerRepository;
 import com.example.baitap.service.CustomerService;
 import com.example.baitap.util.CodeGenerator;
@@ -25,6 +26,7 @@ import com.example.baitap.dto.request.CustomerSearchRequest;
 @RequiredArgsConstructor
 public class CustomerServiceImpl implements CustomerService {
     private final CustomerRepository customerRepository;
+    private final AccountRepository accountRepository;
     private final CustomerMapper customerMapper;
 
     @Override
@@ -70,6 +72,18 @@ public class CustomerServiceImpl implements CustomerService {
         log.info("Cập nhập khách hàng {}", saved.getCustomerCode());
         return customerMapper.toResponse(saved);
 
+    }
+
+    @Override
+    @Transactional
+    public void delete(Long id) {
+        Customer customer = customerRepository.findById(id).orElseThrow(() -> new BusinessException(ErrorCode.CUSTOMER_NOT_FOUND));
+        /** đã có tài khoản (kể cả đã đóng) thì không cho xóa, để còn giữ lịch sử **/
+        if (accountRepository.existsByCustomerId(id)) {
+            throw new BusinessException(ErrorCode.CUSTOMER_HAS_ACCOUNT);
+        }
+        customerRepository.delete(customer);
+        log.info("Xóa khách hàng {}", customer.getCustomerCode());
     }
 
     @Override

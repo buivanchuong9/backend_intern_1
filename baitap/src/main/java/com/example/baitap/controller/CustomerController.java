@@ -38,6 +38,12 @@ public class CustomerController {
         return ResponseEntity.ok(ApiResponse.ok(customerService.update(id, request)));
     }
 
+    @DeleteMapping("/{id}")
+    public ResponseEntity<ApiResponse<Void>> delete(@PathVariable Long id) {
+        customerService.delete(id);
+        return ResponseEntity.ok(ApiResponse.ok(null));
+    }
+
     @GetMapping
     public ResponseEntity<ApiResponse<PageResponse<CustomerResponse>>> search (
             CustomerSearchRequest request,

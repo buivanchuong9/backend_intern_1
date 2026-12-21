@@ -17,7 +17,7 @@ public class Customer extends BaseEntity {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "customer_code", nullable = false, unique = true)
+    @Column(name = "customer_code", nullable = false, unique = true, updatable = false)
     private String customerCode;
 
     @Column(name = "full_name", nullable = false)
@@ -26,7 +26,7 @@ public class Customer extends BaseEntity {
     @Column(name = "date_of_birth")
     private LocalDate dateOfBirth;
 
-    @Column(name = "national_id", nullable = false, unique = true)
+    @Column(name = "national_id", nullable = false, unique = true, updatable = false)
     private String nationalId;
 
     @Column(nullable = false)

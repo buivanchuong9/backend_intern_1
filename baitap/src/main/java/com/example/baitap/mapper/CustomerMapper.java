@@ -39,5 +39,8 @@ public class CustomerMapper {
         customer.setPhone(request.phone());
         customer.setDateOfBirth(request.dateOfBirth());
         customer.setAddress(request.address());
+        if (request.status() != null) {
+            customer.setStatus(request.status());
+        }
     }
 }

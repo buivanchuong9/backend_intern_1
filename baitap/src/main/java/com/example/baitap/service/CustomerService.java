@@ -11,5 +11,6 @@ public interface CustomerService {
     CustomerResponse create(CustomerCreateRequest request);
     CustomerResponse getById(Long id);
     CustomerResponse update(Long id, CustomerUpdateRequest request);
+    void delete(Long id);
     PageResponse<CustomerResponse> search(CustomerSearchRequest request, Pageable pageable);
 }

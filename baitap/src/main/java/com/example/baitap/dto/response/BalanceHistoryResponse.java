@@ -1,4 +1,11 @@
 package com.example.baitap.dto.response;
 
-public record BalanceHistoryResponse() {
-}
+import java.math.BigDecimal;
+
+
+public record BalanceHistoryResponse(
+        String accountNumber,
+        BigDecimal amount,
+        BigDecimal balanceBefore,
+        BigDecimal balanceAfter 
+) {}

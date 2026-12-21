@@ -1,17 +1,17 @@
 spring:
   config:
-    import: optional:file:.env[.properties]
+    # đọc file .env dù chạy từ thư mục baitap/ hay từ thư mục gốc của repo
+    import: optional:file:.env[.properties],optional:file:./baitap/.env[.properties]
   datasource:
-    url: jdbc:postgresql://localhost:${POSTGRES_PORT}/${POSTGRES_DB}
-    username: ${POSTGRES_USER}
+    url: jdbc:postgresql://localhost:${POSTGRES_PORT:5432}/${POSTGRES_DB:mini_banking}
+    username: ${POSTGRES_USER:postgres}
     password: ${POSTGRES_PASSWORD}
   jpa:
     open-in-view: false
     hibernate:
       ddl-auto: none
     show-sql: true
-
-  sql:
-    init:
-        mode: never
-        scheme-locations: classpath:db/schema.sql
+    properties:
+      hibernate:
+        # load các quan hệ lazy theo lô 50 dòng, tránh N+1 khi trả danh sách
+        default_batch_fetch_size: 50
