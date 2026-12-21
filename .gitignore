@@ -1,0 +1,7 @@
+# cau hinh IDE, moi may mot kieu nen khong commit
+.idea/
+.vscode/
+*.iml
+
+# file chua mat khau
+.env
