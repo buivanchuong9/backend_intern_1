@@ -41,13 +41,11 @@ public class StatisticServiceImpl implements StatisticService {
     private final AccountRepository accountRepository;
     private final TransactionRepository transactionRepository;
 
-    /** ===================== tổng quan ===================== **/
+    /** tổng quan  **/
     @Override
     public OverviewStatisticResponse getOverview(StatisticMethod method) {
         long totalCustomers= customerRepository.count();
-        return method == StatisticMethod.SQL
-                ? overviewBySql(totalCustomers)
-                : overviewByStream(totalCustomers);
+        return method == StatisticMethod.SQL ? overviewBySql(totalCustomers) : overviewByStream(totalCustomers);
     }
 
     private OverviewStatisticResponse overviewBySql(long totalCustomers) {
@@ -73,7 +71,7 @@ public class StatisticServiceImpl implements StatisticService {
         return new OverviewStatisticResponse(totalCustomers, accounts.size(),statusMap, totalBalance);
     }
 
-    /** trang thai nao ko co tai khoan thi hien so 0 **/
+    /** Trạng thái nào không có tài khoản thì hiện số 0 **/
     private Map<AccountStatus, Long> emptyStatusMap() {
         Map<AccountStatus,  Long> map = new EnumMap<>(AccountStatus.class);
         for (AccountStatus status : AccountStatus.values()) {
@@ -82,7 +80,7 @@ public class StatisticServiceImpl implements StatisticService {
         return map;
     }
 
-    /** ===================== số dư theo khách hàng / top N ===================== **/
+    /** số dư theo khách hàng / top N  **/
     @Override
     public List<CustomerBalanceResponse> getCustomerBalances(StatisticMethod method, Integer top) {
         if(top != null && top <= 0){

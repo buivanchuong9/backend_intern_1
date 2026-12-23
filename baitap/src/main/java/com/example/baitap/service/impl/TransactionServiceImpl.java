@@ -120,8 +120,7 @@ public class TransactionServiceImpl implements TransactionService {
         BalanceHistory sourceHistory = saveHistory(tx,  source, request.amount().negate(), sourceBefore, sourceAfter);
         BalanceHistory destinationHistory = saveHistory(tx, destination, request.amount(), destinationBefore, destinationAfter);
 
-        log.info("Chuyển {} từ {} sang {}, mã giao dịch {}",
-                request.amount(), sourceNumber, destinationNumber, tx.getTransactionCode());
+        log.info("Chuyển {} từ {} sang {}, mã giao dịch {}", request.amount(), sourceNumber, destinationNumber, tx.getTransactionCode());
         return transactionMapper.toResponse(tx, List.of(sourceHistory, destinationHistory));
     }
     @Override
