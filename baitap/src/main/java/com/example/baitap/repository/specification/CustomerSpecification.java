@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import java.util.List;
 import jakarta.persistence.criteria.Predicate;
 
-public final class CustomerSpecification {
+public final class  CustomerSpecification {
     private CustomerSpecification() {
     }
     public static Specification<Customer> search(CustomerSearchRequest request) {

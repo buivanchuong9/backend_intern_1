@@ -59,6 +59,7 @@ public class Transaction {
 
     @PrePersist
     protected void onCreate() {
+
         this.createdAt = LocalDateTime.now();
     }
 }

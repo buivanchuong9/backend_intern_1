@@ -18,7 +18,7 @@ import java.time.LocalDateTime;
 @Table(name = "balance_histories")
 public class BalanceHistory {
     @Id
-    @GeneratedValue(strategy= GenerationType.IDENTITY)
+    @GeneratedValue(strategy= GenerationType.IDENTITY) /** gía trị tự tăng**/
     private Long id;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
