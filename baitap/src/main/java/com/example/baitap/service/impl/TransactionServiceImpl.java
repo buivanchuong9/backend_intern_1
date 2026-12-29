@@ -187,24 +187,26 @@ public class TransactionServiceImpl implements TransactionService {
 
     private Transaction saveTransaction(TransactionType type, Account source, Account destination,
                                         BigDecimal amount, String description) {
-        Transaction tx = new Transaction();
-        tx.setTransactionCode(generateTransactionCode());
-        tx.setTransactionType(type);
-        tx.setSourceAccount(source);
-        tx.setDestinationAccount(destination);
-        tx.setAmount(amount);
-        tx.setDescription(description);
-        return transactionRepository.save(tx);
+        return transactionRepository.save(Transaction.builder()
+                .transactionCode(generateTransactionCode())
+                .transactionType(type)
+                .sourceAccount(source)
+                .destinationAccount(destination)
+                .amount(amount)
+                .description(description)
+                .build()
+        );
     }
     private BalanceHistory saveHistory(Transaction tx, Account account, BigDecimal amount,
                                        BigDecimal before, BigDecimal after) {
-        BalanceHistory history = new BalanceHistory();
-        history.setTransaction(tx);
-        history.setAccount(account);
-        history.setAmount(amount);
-        history.setBalanceBefore(before);
-        history.setBalanceAfter(after);
-        return balanceHistoryRepository.save(history);
+        return balanceHistoryRepository.save(BalanceHistory.builder()
+                .transaction(tx)
+                .account(account)
+                .amount(amount)
+                .balanceBefore(before)
+                .balanceAfter(after)
+                .build()
+        );
     }
     private String generateTransactionCode() {
         String code;

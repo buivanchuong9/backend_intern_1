@@ -1,6 +1,7 @@
 package com.example.baitap.entity;
 
 import jakarta.persistence.*;
+import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -46,5 +47,15 @@ public class BalanceHistory {
     @PrePersist
     protected void onCreate() { 
         this.createdAt = LocalDateTime.now();
+    }
+
+    @Builder
+    private BalanceHistory(Transaction transaction, Account account, BigDecimal amount,
+                           BigDecimal balanceBefore, BigDecimal balanceAfter) {
+        this.transaction = transaction;
+        this.account = account;
+        this.amount = amount;
+        this.balanceBefore = balanceBefore;
+        this.balanceAfter = balanceAfter;
     }
 }

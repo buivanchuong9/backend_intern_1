@@ -3,9 +3,8 @@ package com.example.baitap.entity;
 import com.example.baitap.entity.enums.TransactionStatus;
 import com.example.baitap.entity.enums.TransactionType;
 import jakarta.persistence.*;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
+import lombok.AccessLevel;
 import org.hibernate.annotations.Immutable;
 
 import java.math.BigDecimal;
@@ -16,8 +15,7 @@ import java.time.LocalDateTime;
  * Hibernate sẽ không sinh câu UPDATE cho entity này.
  **/
 @Getter
-@Setter
-@NoArgsConstructor
+@NoArgsConstructor(access = AccessLevel.PROTECTED) /** chỉ dùng JPA**/
 @Immutable
 @Entity
 @Table(name = "transactions")
@@ -61,5 +59,16 @@ public class Transaction {
     protected void onCreate() {
 
         this.createdAt = LocalDateTime.now();
+    }
+
+    @Builder
+    private  Transaction(String transactionCode, TransactionType transactionType, Account sourceAccount,
+                         Account destinationAccount, BigDecimal amount, String description) {
+        this.transactionCode = transactionCode;
+        this.transactionType = transactionType;
+        this.sourceAccount = sourceAccount;
+        this.destinationAccount = destinationAccount;
+        this.amount = amount;
+        this.description = description;
     }
 }
