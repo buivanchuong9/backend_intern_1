@@ -56,7 +56,6 @@ public class TransactionServiceImpl implements TransactionService {
         BigDecimal before = acc.getBalance();
         BigDecimal after = before.add(req.amount());
         acc.setBalance(after);
-        accountRepository.saveAndFlush(acc);
 
         Transaction tx =saveTransaction(TransactionType.DEPOSIT, null, acc, req.amount(), req.description());
         BalanceHistory history = saveHistory(tx, acc, req.amount(), before, after);
@@ -76,7 +75,6 @@ public class TransactionServiceImpl implements TransactionService {
         BigDecimal before = acc.getBalance();
         BigDecimal after = before.subtract(request.amount());
         acc.setBalance(after);
-        accountRepository.saveAndFlush(acc);
 
         Transaction tx =saveTransaction(TransactionType.WITHDRAW, acc, null, request.amount(), request.description());
         BalanceHistory history = saveHistory(tx, acc, request.amount().negate(), before, after);
@@ -112,8 +110,6 @@ public class TransactionServiceImpl implements TransactionService {
         /** cap nhat so du 2 tk **/
         source.setBalance(sourceAfter);
         destination.setBalance(destinationAfter);
-        accountRepository.saveAndFlush(source);
-        accountRepository.saveAndFlush(destination);
 
         Transaction tx = saveTransaction(TransactionType.TRANSFER, source, destination,  request.amount(), request.description());
         /** chuyển tiền phải ghi biến động của cả nguồn (trừ) và đích (cộng) **/

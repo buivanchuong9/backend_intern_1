@@ -3,6 +3,8 @@ package com.example.baitap.util;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.concurrent.ThreadLocalRandom;
+import java.util.function.Predicate;
+import java.util.function.Supplier;
 
 public final class CodeGenerator {
     private static final DateTimeFormatter TIME_FORMAT =DateTimeFormatter.ofPattern("yyyyMMddHHmmssSSS");

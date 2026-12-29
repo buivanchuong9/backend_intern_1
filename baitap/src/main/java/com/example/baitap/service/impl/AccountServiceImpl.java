@@ -97,7 +97,7 @@ public class AccountServiceImpl implements AccountService {
         }
 
         account.setStatus(newStatus);
-        Account saved = accountRepository.save(account);
+        Account saved = accountRepository.saveAndFlush(account);
         log.info("Đổi trạng thái tài khoản {} sang {}", saved.getAccountNumber(), newStatus);
         return accountMapper.toResponse(saved);
     }

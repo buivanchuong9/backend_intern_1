@@ -23,6 +23,7 @@ import org.springframework.transaction.annotation.Transactional;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 import java.util.Comparator;
 import java.util.EnumMap;
 import java.util.List;
@@ -35,6 +36,7 @@ import java.util.stream.Collectors;
 @Transactional(readOnly = true)
 public class StatisticServiceImpl implements StatisticService {
     private static final int DEFAULT_DAYS = 30;
+    private static final ZoneId VN_ZONE = ZoneId.of("Asia/Ho_Chi_Minh");
     private static final Set<TransactionType> DEPOSIT_WITHDRAW = Set.of(TransactionType.DEPOSIT, TransactionType.WITHDRAW);
 
     private final CustomerRepository customerRepository;
@@ -111,12 +113,12 @@ public class StatisticServiceImpl implements StatisticService {
         return (top == null ? stream : stream.limit(top)).toList();
     }
 
-    /** ===================== nạp / rút theo khoảng thời gian ===================== **/
+    /** nạp / rút theo khoảng thời gian  **/
     @Override
     public TransactionStatisticResponse getTransactionStatistics(LocalDate fromDate, LocalDate toDate, StatisticMethod method) {
         /** không truyền thì lấy 30 ngày gần nhất **/
-        LocalDate to = toDate != null ? toDate : LocalDate.now();
-        LocalDate from = fromDate != null ? fromDate : to.minusDays(DEFAULT_DAYS);
+        LocalDate to = toDate != null ? toDate : LocalDate.now(VN_ZONE);
+        LocalDate from = fromDate != null ? fromDate : to.minusDays(DEFAULT_DAYS -1); /** trừ đi 29 ngày để tính cả ngày hiện tại **/
         if (from.isAfter(to)) { 
             throw new BusinessException(ErrorCode.INVALID_DATE_RANGE);
         }

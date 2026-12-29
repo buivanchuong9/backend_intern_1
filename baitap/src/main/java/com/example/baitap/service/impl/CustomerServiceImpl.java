@@ -59,14 +59,14 @@ public class CustomerServiceImpl implements CustomerService {
     @Override
     @Transactional(readOnly = true) /** chỉ đọc**/
     public CustomerResponse getById(Long id) {
-        Customer customer = customerRepository.findById(id).orElseThrow(() -> new BusinessException(ErrorCode.CUSTOMER_NOT_FOUND));
+        Customer customer = findOrThrow(id);
         return customerMapper.toResponse(customer);
     }
 
     @Override
     @Transactional
     public CustomerResponse update(Long id, CustomerUpdateRequest request) {
-        Customer customer = customerRepository.findById(id).orElseThrow(() -> new BusinessException(ErrorCode.CUSTOMER_NOT_FOUND));
+        Customer customer = findOrThrow(id);
         customerMapper.updateEntity(customer, request);
         Customer saved = customerRepository.saveAndFlush(customer);
         log.info("Cập nhập khách hàng {}", saved.getCustomerCode());
@@ -77,7 +77,7 @@ public class CustomerServiceImpl implements CustomerService {
     @Override
     @Transactional
     public void delete(Long id) {
-        Customer customer = customerRepository.findById(id).orElseThrow(() -> new BusinessException(ErrorCode.CUSTOMER_NOT_FOUND));
+        Customer customer = findOrThrow(id);
         /** đã có tài khoản (kể cả đã đóng) thì không cho xóa, để còn giữ lịch sử **/
         if (accountRepository.existsByCustomerId(id)) {
             throw new BusinessException(ErrorCode.CUSTOMER_HAS_ACCOUNT);
@@ -91,6 +91,10 @@ public class CustomerServiceImpl implements CustomerService {
     public PageResponse<CustomerResponse> search(CustomerSearchRequest request, Pageable pageable) {
         Page<CustomerResponse> page = customerRepository.findAll(CustomerSpecification.search(request), pageable).map(customerMapper::toResponse);
         return PageResponse.of(page);
+    }
+
+    private Customer findOrThrow(Long id) {
+        return customerRepository.findById(id).orElseThrow(() -> new BusinessException(ErrorCode.CUSTOMER_NOT_FOUND));
     }
 
 }

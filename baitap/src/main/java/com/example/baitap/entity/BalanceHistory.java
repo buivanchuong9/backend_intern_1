@@ -4,16 +4,14 @@ import jakarta.persistence.*;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
-import lombok.Setter;
 import org.hibernate.annotations.Immutable;
-
+import lombok.AccessLevel;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 /** Mỗi dòng là một lần số dư của 1 tài khoản thay đổi do 1 giao dịch (chuyển tiền sẽ có 2 dòng) **/
 @Getter
-@Setter
-@NoArgsConstructor
+@NoArgsConstructor(access = lombok.AccessLevel.PROTECTED) /** chỉ dùng JPA**/
 @Immutable 
 @Entity
 @Table(name = "balance_histories")
