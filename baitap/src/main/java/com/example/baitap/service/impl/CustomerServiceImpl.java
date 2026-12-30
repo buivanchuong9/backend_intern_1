@@ -39,21 +39,13 @@ public class CustomerServiceImpl implements CustomerService {
 
         /** đổi rq thành enity để tư gán mã  **/
         Customer customer = customerMapper.toEntity(request);
-        customer.setCustomerCode(generateCustomerCode());
+        customer.setCustomerCode(CodeGenerator.unique(CodeGenerator::customerCode, customerRepository::existsByCustomerCode));
 
         /** đổi rq thành enity để lưu vào DB **/
         Customer saved = customerRepository.save(customer);
         log.info("Tạo kahcs hàng mới {}", saved.getCustomerCode());
 
         return customerMapper.toResponse(saved);
-    }
-
-    private String generateCustomerCode() {
-        String code;
-        do {
-            code = CodeGenerator.customerCode();
-        } while (customerRepository.existsByCustomerCode(code));
-        return code;
     }
 
     @Override

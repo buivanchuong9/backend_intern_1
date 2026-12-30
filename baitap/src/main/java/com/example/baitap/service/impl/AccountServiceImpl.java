@@ -50,19 +50,11 @@ public class AccountServiceImpl implements AccountService {
         Account account = new Account();
         account.setCustomer(customer); 
         account.setAccountType(req.accountType());
-        account.setAccountNumber(generateAccountNumber());
+        account.setAccountNumber(CodeGenerator.unique(CodeGenerator::accountNumber, accountRepository::existsByAccountNumber));
 
         Account result = accountRepository.save(account);
         log.info("Mở tài khoản {} cho khách hàng {}", result.getAccountNumber(), customer.getCustomerCode());
         return accountMapper.toResponse(result);
-    }
-
-    private String generateAccountNumber() {
-        String number;
-        do {
-            number = CodeGenerator.accountNumber();
-        } while (accountRepository.existsByAccountNumber(number));
-        return number;
     }
 
     @Override

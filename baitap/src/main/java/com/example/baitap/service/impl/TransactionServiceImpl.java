@@ -184,7 +184,7 @@ public class TransactionServiceImpl implements TransactionService {
     private Transaction saveTransaction(TransactionType type, Account source, Account destination,
                                         BigDecimal amount, String description) {
         return transactionRepository.save(Transaction.builder()
-                .transactionCode(generateTransactionCode())
+                .transactionCode(CodeGenerator.unique(CodeGenerator::transactionCode, transactionRepository::existsByTransactionCode))
                 .transactionType(type)
                 .sourceAccount(source)
                 .destinationAccount(destination)
@@ -203,12 +203,5 @@ public class TransactionServiceImpl implements TransactionService {
                 .balanceAfter(after)
                 .build()
         );
-    }
-    private String generateTransactionCode() {
-        String code;
-        do {
-            code = CodeGenerator.transactionCode(); 
-        } while (transactionRepository.existsByTransactionCode(code));
-        return code;
     }
 }

@@ -26,4 +26,12 @@ public final class CodeGenerator {
     public static String transactionCode() {
         return "TXN" + LocalDateTime.now().format(TIME_FORMAT) + ThreadLocalRandom.current().nextInt(100, 1000); 
     }
+    /** sinh mã cho tới khi trùng **/
+    public static String unique(Supplier<String> generator, Predicate<String> exists) {
+        String code;
+        do {
+            code = generator.get();
+        } while (exists.test(code));
+        return code;
+    }
 }
