@@ -9,6 +9,7 @@ import org.hibernate.annotations.Immutable;
 
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
+import java.time.ZoneId;
 
 /**
  * Giao dịch đã lưu thì không được sửa/xóa nên đánh dấu @Immutable,
@@ -65,7 +66,7 @@ public class Transaction {
     @PrePersist
     protected void onCreate() {
 
-        this.createdAt = LocalDateTime.now();
+        this.createdAt = LocalDateTime.now(ZoneId.of("Asia/Ho_Chi_Minh"));
     }
 
     @Builder

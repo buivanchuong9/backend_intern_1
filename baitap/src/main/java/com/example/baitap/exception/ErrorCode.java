@@ -32,7 +32,12 @@ public enum ErrorCode {
     /** giao dịch **/
     TRANSACTION_NOT_FOUND(HttpStatus.NOT_FOUND, "Không tìm thấy giao dịch"),
     INSUFFICIENT_BALANCE(HttpStatus.UNPROCESSABLE_ENTITY, "Số dư không đủ để thực hiên giao dịch"),
-    SAME_ACCOUNT_TRANSFER(HttpStatus.BAD_REQUEST, "Không được chuyển tiền cho chính tài khoản nguồn");
+    SAME_ACCOUNT_TRANSFER(HttpStatus.BAD_REQUEST, "Không được chuyển tiền cho chính tài khoản nguồn"),
+
+    /** hạn mức**/
+    LIMIT_PER_TRANSACTION_EXCEEDED(HttpStatus.UNPROCESSABLE_ENTITY, "Số tiền vượt quá hạn mức giao dịch"),
+    LIMIT_DAILY_AMOUNT_EXCEEDED(HttpStatus.UNPROCESSABLE_ENTITY, "Số tiền vượt quá hạn mức giao dịch trong ngày"),
+    LIMIT_DAILY_COUNT_EXCEEDED(HttpStatus.UNPROCESSABLE_ENTITY, "Đã hết số lần giao dịch trong ngày");
 
     private final HttpStatus status;
     private final String message;
