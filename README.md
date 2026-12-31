@@ -15,11 +15,19 @@ docker compose up -d
 ```
 
 - Trong `.env` sửa lại `POSTGRES_PASSWORD` cho mình.
-- Lần đầu `docker compose up` thì Postgres tự chạy `schema.sql` (tạo bảng) và `seed.sql` (dữ liệu mẫu). Chỉ chạy lần đầu thôi, muốn tạo lại thì `docker compose down -v` rồi up lại (mất hết dữ liệu).
+- Lần đầu `docker compose up` thì Postgres tự chạy `schema.sql` (tạo bảng), `migration/V2_add_fee.sql` (thêm cột phí, loại khách) và `seed.sql` (dữ liệu mẫu). Chỉ chạy lần đầu thôi, muốn tạo lại thì `docker compose down -v` rồi up lại (mất hết dữ liệu).
 - App chạy ở http://localhost:8080
 - Nếu chạy bằng IntelliJ thì để Working directory là thư mục `baitap`.
 
 Dữ liệu mẫu có 4 khách hàng, 4 tài khoản (1000000001 đến 1000000004, tài khoản 1000000004 đang bị khóa) và 5 giao dịch.
+
+## Cập nhật database cũ
+
+Database tạo từ trước khi có phí giao dịch thì chạy thêm file migration (giữ nguyên dữ liệu cũ, khách cũ là STANDARD). Chạy ở thư mục gốc của repo:
+
+```
+psql -h localhost -U postgres -d mini_banking -f baitap/src/main/resources/db/migration/V2_add_fee.sql
+```
 
 ## Cấu trúc
 
@@ -68,6 +76,18 @@ Thống kê
 Danh sách thì có `page`, `size`, `sort`, ví dụ `?page=0&size=10&sort=createdAt,desc`.
 Mấy API thống kê có thêm `?method=SQL` hoặc `?method=STREAM`.
 
+## Phí giao dịch
+
+| Loại khách | Nạp | Rút | Chuyển |
+|---|---|---|---|
+| STANDARD | Miễn phí | 5.000đ | 0,1% (từ 2.000đ đến 50.000đ) |
+| VIP | Miễn phí | Miễn phí | 0,05% (từ 2.000đ đến 50.000đ) |
+| PREMIUM | Miễn phí | Miễn phí | Miễn phí |
+
+- Phí làm tròn đến đồng (HALF_UP), trừ vào tài khoản nguồn. Tài khoản đích nhận đủ số tiền chuyển.
+- Số dư phải đủ cả tiền gốc và phí. Giao dịch lỗi thì không mất phí.
+- Đổi loại khách bằng `PUT /api/customers/{id}` với trường `customerType`.
+
 ## Một số điểm cần nhớ
 
 Nạp, rút, chuyển tiền đều nằm trong `@Transactional`. Nếu lỗi giữa chừng thì số dư, giao dịch và lịch sử biến động đều bị rollback hết.
@@ -91,4 +111,4 @@ Thống kê làm hai cách: SQL (database tự group by, sum) và Stream (lấy 
 - ERD: docs/erd/erd.md
 - Postman: docs/postman/MiniBanking.postman_collection.json
 - Test case: docs/TestCases.md
-- SQL: baitap/src/main/resources/db/schema.sql và seed.sql
+- SQL: baitap/src/main/resources/db/schema.sql, migration/V2_add_fee.sql và seed.sql
