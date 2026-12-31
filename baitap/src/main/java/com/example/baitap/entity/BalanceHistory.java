@@ -1,11 +1,12 @@
 package com.example.baitap.entity;
 
+import com.example.baitap.entity.enums.BalanceHistoryType;
 import jakarta.persistence.*;
 import lombok.Builder;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import org.hibernate.annotations.Immutable;
-import lombok.AccessLevel;
+
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
@@ -49,11 +50,16 @@ public class BalanceHistory {
 
     @Builder
     private BalanceHistory(Transaction transaction, Account account, BigDecimal amount,
-                           BigDecimal balanceBefore, BigDecimal balanceAfter) {
+                           BigDecimal balanceBefore, BigDecimal balanceAfter, BalanceHistoryType type) {
         this.transaction = transaction;
         this.account = account;
         this.amount = amount;
         this.balanceBefore = balanceBefore;
         this.balanceAfter = balanceAfter;
+        this.type = type != null ? type : BalanceHistoryType.TRANSACTION;
     }
+
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
+    private BalanceHistoryType type;
 }

@@ -19,6 +19,7 @@ import com.example.baitap.repository.BalanceHistoryRepository;
 import com.example.baitap.repository.TransactionRepository;
 import com.example.baitap.repository.specification.TransactionSpecification;
 import com.example.baitap.service.TransactionService;
+import com.example.baitap.service.fee.FeeCalculator;
 import com.example.baitap.util.CodeGenerator;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -26,7 +27,8 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
-
+import com.example.baitap.entity.enums.BalanceHistoryType;
+import java.util.ArrayList;
 import java.math.BigDecimal;
 import java.util.Collection;
 import java.util.HashMap;
@@ -42,6 +44,7 @@ public class TransactionServiceImpl implements TransactionService {
     private final BalanceHistoryRepository balanceHistoryRepository;
     private final AccountRepository accountRepository; 
     private final TransactionMapper transactionMapper;
+    private final FeeCalculator feeCalculator;
 
     /**
      * Cả method chạy trong 1 transaction của database: có RuntimeException ném ra
@@ -53,16 +56,26 @@ public class TransactionServiceImpl implements TransactionService {
         Account acc = lockAccounts(List.of(req.accountNumber())).get(req.accountNumber());
         checkActive(acc);
 
+        BigDecimal fee = feeCalculator.calculateFee(
+                acc.getCustomer().getCustomerType(),
+                TransactionType.DEPOSIT,
+                req.amount()
+        );
+
         BigDecimal before = acc.getBalance();
         BigDecimal after = before.add(req.amount());
         acc.setBalance(after);
 
-        Transaction tx =saveTransaction(TransactionType.DEPOSIT, null, acc, req.amount(), req.description());
-        BalanceHistory history = saveHistory(tx, acc, req.amount(), before, after);
+        Transaction tx = saveTransaction(TransactionType.DEPOSIT, null, acc, req.amount(), fee, req.description());
+        List<BalanceHistory> histories = new ArrayList<>();
+        histories.add(saveHistory(tx, acc, req.amount(), before, before.add(req.amount()), BalanceHistoryType.TRANSACTION));
+        if (fee.compareTo(BigDecimal.ZERO) > 0) {
+            histories.add(saveHistory(tx, acc, fee.negate(), before.add(req.amount()), after, BalanceHistoryType.FEE));
+        }
 
-        log.info("Nạp tiền thanh cong {} vào tài khoản {}, mã giao dịch {}",
-                req.amount(), acc.getAccountNumber(), tx.getTransactionCode());
-        return transactionMapper.toResponse(tx, List.of(history));
+        log.info("Nạp tiền thanh cong {} (phí {}) vào tài khoản {}, mã giao dịch {}",
+                req.amount(),fee, acc.getAccountNumber(), tx.getTransactionCode());
+        return transactionMapper.toResponse(tx, histories);
     }
 
     @Override
@@ -70,18 +83,30 @@ public class TransactionServiceImpl implements TransactionService {
     public TransactionResponse withdraw(WithdrawRequest request) {
         Account acc = lockAccounts(List.of(request.accountNumber())).get(request.accountNumber());
         checkActive(acc);
-        checkEnoughBalance(acc, request.amount());
+
+        BigDecimal fee = feeCalculator.calculateFee(
+                acc.getCustomer().getCustomerType(),
+                TransactionType.WITHDRAW,
+                request.amount()
+        );
+        BigDecimal totalDebit = request.amount().add(fee);
+        checkEnoughBalance(acc, totalDebit);
 
         BigDecimal before = acc.getBalance();
-        BigDecimal after = before.subtract(request.amount());
-        acc.setBalance(after);
+        BigDecimal afterAmount = before.subtract(request.amount());
+        BigDecimal afterFee = afterAmount.subtract(fee);
+        acc.setBalance(afterFee);
 
-        Transaction tx =saveTransaction(TransactionType.WITHDRAW, acc, null, request.amount(), request.description());
-        BalanceHistory history = saveHistory(tx, acc, request.amount().negate(), before, after);
+        Transaction tx =saveTransaction(TransactionType.WITHDRAW, acc, null, request.amount(), fee, request.description());
+        List<BalanceHistory> histories = new ArrayList<>();
+        histories.add(saveHistory(tx, acc, request.amount().negate(), before, afterAmount, BalanceHistoryType.TRANSACTION));
+        if (fee.compareTo(BigDecimal.ZERO) > 0) {
+            histories.add(saveHistory(tx, acc, fee.negate(), afterAmount, afterFee, BalanceHistoryType.FEE));
+        }
 
-        log.info("Rút tiền {} từ tài khoản {}, mã giao dịch {}",
-                request.amount(), acc.getAccountNumber(), tx.getTransactionCode());
-        return transactionMapper.toResponse(tx, List.of(history));
+        log.info("Rút tiền {} (phí {}) từ tài khoản {}, mã giao dịch {}",
+                request.amount(), fee, acc.getAccountNumber(), tx.getTransactionCode());
+        return transactionMapper.toResponse(tx, histories);
     }
 
     @Override
@@ -100,24 +125,37 @@ public class TransactionServiceImpl implements TransactionService {
 
         checkActive(source);
         checkActive(destination);
-        checkEnoughBalance(source,  request.amount());
 
-        BigDecimal sourceBefore= source.getBalance();
-        BigDecimal sourceAfter=sourceBefore.subtract(request.amount());
+        BigDecimal fee = feeCalculator.calculateFee(
+                source.getCustomer().getCustomerType(),
+                TransactionType.TRANSFER,
+                request.amount()
+        );
+        BigDecimal totalDebit = request.amount().add(fee);
+        checkEnoughBalance(source, totalDebit);
+
+        BigDecimal sourceBefore = source.getBalance();
+        BigDecimal sourceAfterAmount =sourceBefore.subtract(request.amount());
+        BigDecimal sourceAfterFee = sourceAfterAmount.subtract(fee);
+
         BigDecimal destinationBefore = destination.getBalance();
         BigDecimal destinationAfter = destinationBefore.add(request.amount());
 
         /** cap nhat so du 2 tk **/
-        source.setBalance(sourceAfter);
+        source.setBalance(sourceAfterFee);
         destination.setBalance(destinationAfter);
 
-        Transaction tx = saveTransaction(TransactionType.TRANSFER, source, destination,  request.amount(), request.description());
+        Transaction tx = saveTransaction(TransactionType.TRANSFER, source, destination,  request.amount() ,fee, request.description());
         /** chuyển tiền phải ghi biến động của cả nguồn (trừ) và đích (cộng) **/
-        BalanceHistory sourceHistory = saveHistory(tx,  source, request.amount().negate(), sourceBefore, sourceAfter);
-        BalanceHistory destinationHistory = saveHistory(tx, destination, request.amount(), destinationBefore, destinationAfter);
+        List<BalanceHistory> histories = new ArrayList<>();
+        histories.add(saveHistory(tx, source, request.amount().negate(), sourceBefore, sourceAfterAmount, BalanceHistoryType.TRANSACTION));
+        if (fee.compareTo(BigDecimal.ZERO) > 0) {
+            histories.add(saveHistory(tx, source, fee.negate(), sourceAfterAmount, sourceAfterFee, BalanceHistoryType.FEE));
+        }
+        histories.add(saveHistory(tx, destination, request.amount(), destinationBefore, destinationAfter, BalanceHistoryType.TRANSACTION));
 
-        log.info("Chuyển {} từ {} sang {}, mã giao dịch {}", request.amount(), sourceNumber, destinationNumber, tx.getTransactionCode());
-        return transactionMapper.toResponse(tx, List.of(sourceHistory, destinationHistory));
+        log.info("Chuyển {} (phí {}) từ {} sang {}, mã giao dịch {}", request.amount(), fee, sourceNumber, destinationNumber, tx.getTransactionCode());
+        return transactionMapper.toResponse(tx, histories);
     }
     @Override
     @Transactional(readOnly = true)
@@ -182,25 +220,27 @@ public class TransactionServiceImpl implements TransactionService {
     }
 
     private Transaction saveTransaction(TransactionType type, Account source, Account destination,
-                                        BigDecimal amount, String description) {
+                                        BigDecimal amount, BigDecimal fee,  String description) {
         return transactionRepository.save(Transaction.builder()
                 .transactionCode(CodeGenerator.unique(CodeGenerator::transactionCode, transactionRepository::existsByTransactionCode))
                 .transactionType(type)
                 .sourceAccount(source)
                 .destinationAccount(destination)
                 .amount(amount)
+                .fee(fee)
                 .description(description)
                 .build()
         );
     }
     private BalanceHistory saveHistory(Transaction tx, Account account, BigDecimal amount,
-                                       BigDecimal before, BigDecimal after) {
+                                       BigDecimal before, BigDecimal after, BalanceHistoryType type) {
         return balanceHistoryRepository.save(BalanceHistory.builder()
                 .transaction(tx)
                 .account(account)
                 .amount(amount)
                 .balanceBefore(before)
                 .balanceAfter(after)
+                .type(type)
                 .build()
         );
     }

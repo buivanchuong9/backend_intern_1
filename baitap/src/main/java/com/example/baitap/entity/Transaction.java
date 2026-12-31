@@ -3,8 +3,8 @@ package com.example.baitap.entity;
 import com.example.baitap.entity.enums.TransactionStatus;
 import com.example.baitap.entity.enums.TransactionType;
 import jakarta.persistence.*;
-import lombok.*;
-import lombok.AccessLevel;
+import lombok.Builder;
+import lombok.Getter;
 import org.hibernate.annotations.Immutable;
 
 import java.math.BigDecimal;
@@ -15,24 +15,28 @@ import java.time.LocalDateTime;
  * Hibernate sẽ không sinh câu UPDATE cho entity này.
  **/
 @Getter
-@NoArgsConstructor(access = AccessLevel.PROTECTED) /** chỉ dùng JPA**/
+/** chỉ dùng JPA**/
 @Immutable
 @Entity
 @Table(name = "transactions")
 public class Transaction {
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY) 
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @Column(name = "transaction_code", nullable = false, unique = true, updatable=false)
+    @Column(name = "transaction_code", nullable = false, unique = true, updatable = false)
     private String transactionCode;
 
-    /** nạp tiền thì không có tài khoản nguồn **/
+    /**
+     * nạp tiền thì không có tài khoản nguồn
+     **/
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "source_account_id")
     private Account sourceAccount;
 
-    /** rút tiền thì không có tài khoản đích **/
+    /**
+     * rút tiền thì không có tài khoản đích
+     **/
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "destination_account_id")
     private Account destinationAccount;
@@ -49,11 +53,14 @@ public class Transaction {
 
 
     @Enumerated(EnumType.STRING)
-    @Column(nullable = false) 
-    private TransactionStatus status = TransactionStatus.SUCCESS; 
+    @Column(nullable = false)
+    private TransactionStatus status = TransactionStatus.SUCCESS;
 
-    @Column(name = "created_at", nullable= false, updatable = false)
+    @Column(name = "created_at", nullable = false, updatable = false)
     private LocalDateTime createdAt;
+
+    protected Transaction() {
+    }
 
     @PrePersist
     protected void onCreate() {
@@ -62,13 +69,16 @@ public class Transaction {
     }
 
     @Builder
-    private  Transaction(String transactionCode, TransactionType transactionType, Account sourceAccount,
-                         Account destinationAccount, BigDecimal amount, String description) {
+    private Transaction(String transactionCode, TransactionType transactionType, Account sourceAccount, Account destinationAccount, BigDecimal amount, BigDecimal fee, String description) {
         this.transactionCode = transactionCode;
         this.transactionType = transactionType;
         this.sourceAccount = sourceAccount;
         this.destinationAccount = destinationAccount;
         this.amount = amount;
         this.description = description;
+        this.fee = fee != null ? fee : BigDecimal.ZERO;
     }
+
+    @Column(nullable = false, precision = 19, scale = 2)
+    private BigDecimal fee;
 }

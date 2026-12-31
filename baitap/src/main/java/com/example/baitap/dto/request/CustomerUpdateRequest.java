@@ -1,6 +1,7 @@
 package com.example.baitap.dto.request;
 
 import com.example.baitap.entity.enums.CustomerStatus;
+import com.example.baitap.entity.enums.CustomerType;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Past;
@@ -29,5 +30,7 @@ public record CustomerUpdateRequest(
         String address,
 
         /** không gửi thì giữ nguyên trạng thái cũ **/
-        CustomerStatus status
+        CustomerStatus status,
+
+        CustomerType customerType
 ){}

@@ -14,6 +14,7 @@ public record TransactionResponse(
         String sourceAccountNumber,
         String destinationAccountNumber,
         BigDecimal amount,
+        BigDecimal fee,
         String description,
         TransactionStatus status,
         LocalDateTime createdAt,

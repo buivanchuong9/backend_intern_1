@@ -19,6 +19,7 @@ public class TransactionMapper {
                 tx.getSourceAccount() == null ? null : tx.getSourceAccount().getAccountNumber(),
                 tx.getDestinationAccount() == null ? null : tx.getDestinationAccount().getAccountNumber(),
                 tx.getAmount(),
+                tx.getFee(),
                 tx.getDescription(),
                 tx.getStatus(),
                 tx.getCreatedAt(),
@@ -31,7 +32,8 @@ public class TransactionMapper {
                 history.getAccount().getAccountNumber(),
                 history.getAmount(),
                 history.getBalanceBefore(),
-                history.getBalanceAfter()
+                history.getBalanceAfter(),
+                history.getType()
         );
     }
 }

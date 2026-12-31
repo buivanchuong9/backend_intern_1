@@ -1,6 +1,7 @@
 package com.example.baitap.entity;
 
 import com.example.baitap.entity.enums.CustomerStatus;
+import com.example.baitap.entity.enums.CustomerType;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
@@ -39,4 +40,8 @@ public class Customer extends BaseEntity {
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
     private CustomerStatus status = CustomerStatus.ACTIVE;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "customer_type", nullable = false)
+    private CustomerType customerType = CustomerType.STANDARD;
 }

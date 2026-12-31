@@ -27,6 +27,7 @@ public class CustomerMapper {
                 customer.getNationalId(),
                 customer.getPhone(),
                 customer.getEmail(),
+                customer.getCustomerType(),
                 customer.getAddress(),
                 customer.getStatus(),
                 customer.getCreatedAt(),
@@ -39,6 +40,9 @@ public class CustomerMapper {
         customer.setPhone(request.phone());
         customer.setDateOfBirth(request.dateOfBirth());
         customer.setAddress(request.address());
+        if (request.customerType() != null) {
+            customer.setCustomerType(request.customerType());
+        }
         if (request.status() != null) {
             customer.setStatus(request.status());
         }
